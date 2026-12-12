@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="./Loan Approval Predictor.png"
+       alt="Loan Approval Predictor"
+       width="100%">
+</p>
+
 # Loan Approval Predictor
 
 **Python · Machine learning · Binary classification**
