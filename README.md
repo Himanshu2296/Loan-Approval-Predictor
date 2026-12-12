@@ -1,141 +1,59 @@
 # Loan Approval Predictor
 
-A simple machine learning project that predicts whether a loan application is likely to be approved based on applicant information.
+**Python · Machine learning · Binary classification**
 
-## Objective
+This educational project explores a question about historical lending decisions. Given the information available when an application was submitted, can a classifier predict whether the lender recorded an approval or a rejection?
 
-Build a machine learning model that predicts loan approval using:
+A prediction of past approval behavior says nothing directly about whether a borrower would repay a loan. The two questions require different target labels.
 
-* Monthly income
-* Credit score
-* Debt-to-income ratio
-* Employment years
-* Loan amount
-* Prior defaults
+[Explore the source](https://github.com/Himanshu2296/Loan-Approval-Predictor) · [Evaluation guide](#evaluation-guide) · [Limitations](#limitations)
 
-## Machine Learning Model
+## Get a local copy
 
-The project uses:
+With Git and Python 3 installed, open PowerShell on Windows and run the following commands.
 
-**Logistic Regression**
-
-## Project Architecture
-
-```text
-Loan Applicant
-      ↓
-Applicant Information
-      ↓
-Logistic Regression Model
-      ↓
-Prediction
-      ↓
-Loan Approved / Loan Not Approved
+```powershell
+git clone https://github.com/Himanshu2296/Loan-Approval-Predictor.git
+Set-Location Loan-Approval-Predictor
+py -m venv .venv
+if (Test-Path .\requirements.txt) {
+    .\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
+}
 ```
 
-## Project Structure
+These commands create an isolated environment and install listed dependencies if the repository includes a requirements file.
 
-```text
-Loan-Approval-Predictor/
-│
-├── data/
-│   └── loan.csv
-│
-├── inspect_data.py
-├── train.py
-├── predict.py
-├── loan_model.joblib
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+## Evaluation guide
 
-## Installation
+Start with a baseline that always predicts the most common training label. Evaluate it and the trained model on the same held-out applications. If most applications were approved, even a model that always predicts approval could appear accurate.
 
-Clone the repository:
+Treating **approved** as the positive class gives the following interpretation.
 
-```bash
-git clone https://github.com/himanshu2296/Loan-Approval-Predictor.git
-```
+| Recorded outcome | Predicted approval | Predicted rejection |
+| --- | --- | --- |
+| Approved | True positive | False negative |
+| Rejected | False positive | True negative |
 
-Move into the project:
+- **Precision** measures how often predicted approvals match recorded approvals.
+- **Recall** measures what fraction of recorded approvals the classifier identifies.
+- **Balanced accuracy** gives equal weight to the approval and rejection classes.
 
-```bash
-cd Loan-Approval-Predictor
-```
+### Example of a misleading score
 
-Install the required libraries:
+Suppose 80 of 100 applications were approved. A classifier that predicts approval every time gets 80% accuracy but identifies zero of the 20 rejections. Its balanced accuracy is 50%. This hypothetical example illustrates why both classes matter.
 
-```bash
-pip install -r requirements.txt
-```
+## Reproducibility checks
 
-## Train the Model
+- Document the dataset source, label encoding and class counts.
+- Exclude fields created after the lending decision, such as a final approval date.
+- Split the data before fitting imputers, encoders or scalers.
+- Keep repeated applications from the same borrower in a single split when evaluating performance on new borrowers.
+- Record the split strategy, random seed, package versions and test-set confusion matrix.
 
-Run:
+## Limitations
 
-```bash
-python train.py
-```
+Historical approvals may reflect past lending policies and biases. A model can reproduce those patterns even when its overall score is high. This project is intended for learning and should not be used to make real credit decisions. Keep personal financial records out of public examples and commits.
 
-The trained model will be saved as:
+## Author
 
-```text
-loan_model.joblib
-```
-
-## Make a Prediction
-
-Run:
-
-```bash
-python predict.py
-```
-
-Enter the applicant's information when prompted.
-
-The program will return:
-
-```text
-Loan Approved
-```
-
-or:
-
-```text
-Loan Not Approved
-```
-
-## Model Performance
-
-The initial Logistic Regression model achieved:
-
-**Accuracy: 70.5%**
-
-This is a baseline model. The advanced version will improve the preprocessing, model evaluation, user interface, and overall application.
-
-## Technologies
-
-* Python
-* Pandas
-* Scikit-learn
-* Logistic Regression
-* Joblib
-* Git
-* GitHub
-
-## Future Improvements
-
-* Feature scaling
-* Model comparison
-* Cross-validation
-* Precision, recall, and F1-score
-* Confusion matrix
-* Prediction probability
-* Streamlit web application
-* Model improvement
-* Online deployment
-
-## Disclaimer
-
-This project is created for educational purposes. Its predictions should not be used as the sole basis for real financial or lending decisions.
+[Himanshu Jaiswal](https://github.com/Himanshu2296) · [LinkedIn](https://www.linkedin.com/in/himanshujaiswal220905/)
