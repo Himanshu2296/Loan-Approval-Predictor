@@ -4,6 +4,12 @@
        width="100%">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Machine_Learning-00B4D8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Classification-8B5CF6?style=for-the-badge">
+</p>
+
 # Loan Approval Predictor
 
 **Python · Machine learning · Binary classification**
